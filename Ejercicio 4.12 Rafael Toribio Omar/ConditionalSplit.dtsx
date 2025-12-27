@@ -1,0 +1,964 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/26/2025 9:59:48 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="OMERSOLUTIONS"
+  DTS:CreatorName="OMERSOLUTIONS\omerS"
+  DTS:DTSID="{5DDF9501-5047-424E-9545-E45BAF7DEDDE}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="3082"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="5"
+  DTS:VersionGUID="{8367A02E-00D7-4AED-B0FE-CA8DEF80B53B}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Destino - Neptuno]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{2C02B790-2C13-4A80-BBFB-0096283A5111}"
+      DTS:ObjectName="Destino - Neptuno">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=OMERSOLUTIONS\SQLEXPRESS;User ID=sa;Initial Catalog=NEPTUNO;Provider=SQLNCLI11.1;Application Name=SSIS-Package-{2C02B790-2C13-4A80-BBFB-0096283A5111}OMERSOLUTIONS\SQLEXPRESS.NEPTUNO.sa;Auto Translate=False;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAaHt6u/eJw0mTTABr240rfAAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAAC+1sbz5+6ue+sE8KSHFS0ScooxMhfqXts/StzCpDTcywAAAAAOgAAAAAIAACAAAAC5VzjSw+d32yXlqbO1LI7d9Sm4O29TGd5iPyFGfgKTlzAAAAANEln/ghrHo10MWOaGYYqOt33nA4SRMXCn0TESvflqNf0+xXij7QIKWvD692ysP7lAAAAA5R7rt8MiHDGq5vQARspsdokSOUUDvqr12oamTcwKSUnlVoa5GgLFavQna0NhjrxVvbXJ6275DZIZICsx8uCQtw</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Origen - Adventure Works2016]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{4B056196-61F8-491B-B65B-0DE90DE2F605}"
+      DTS:ObjectName="Origen - Adventure Works2016">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=OMERSOLUTIONS\SQLEXPRESS;User ID=sa;Initial Catalog=AdventureWorks2016;Provider=SQLNCLI11.1;Application Name=SSIS-Package-{4B056196-61F8-491B-B65B-0DE90DE2F605}OMERSOLUTIONS\SQLEXPRESS.AdventureWorks2016.sa;Auto Translate=False;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAaHt6u/eJw0mTTABr240rfAAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAADcucDs3i3z4RhGK5w0wTRj09Cw2m377RfQy2CJT3HITgAAAAAOgAAAAAIAACAAAADI75npQ1UtCSk8SRLSxtcJLET8nSa4MlLW7OlMrbnpSDAAAAD3mh6dfsAbDDM9v/6CLdLpISqp2X6+gUyJ/GcB9VXtlXj6eLCfqmdcdznCp17VsE9AAAAAUSo6++PI73W1Jcw8LfHo8XbTTQPX8TbJMqWPc8m8fgYsS1aUzCLOenxZyUknBj3AcAHN9qsGY08CdEeMVT2rYA</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Dividir Fecha Contrato del Empleado"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{58582642-A9D5-4A18-9511-2CBCB0B0E892}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Dividir Fecha Contrato del Empleado"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga Tabla PostMar 1999"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[Carga Tabla Premar 1999]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automáticamente en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrán NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrán sus valores predeterminados insertados en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rápida. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuándo se emiten confirmaciones durante la inserción de datos. El valor 0 especifica que se emitirá una confirmación al final de la inserción de datos. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Origen - Adventure Works2016]"
+                  connectionManagerRefId="Package.ConnectionManagers[Origen - Adventure Works2016]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Inputs[Entrada de destino de OLE DB].Columns[BirthDate]"
+                      cachedDataType="dbDate"
+                      cachedName="BirthDate"
+                      externalMetadataColumnId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[BirthDate]"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[BirthDate]" />
+                    <inputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Inputs[Entrada de destino de OLE DB].Columns[MaritalStatus]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="MaritalStatus"
+                      externalMetadataColumnId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[MaritalStatus]"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[MaritalStatus]" />
+                    <inputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Inputs[Entrada de destino de OLE DB].Columns[Gender]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="Gender"
+                      externalMetadataColumnId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[Gender]"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[Gender]" />
+                    <inputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Inputs[Entrada de destino de OLE DB].Columns[HireDate]"
+                      cachedDataType="dbDate"
+                      cachedName="HireDate"
+                      externalMetadataColumnId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[HireDate]"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[HireDate]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[EmployeeID]"
+                      dataType="i4"
+                      name="EmployeeID" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[ContactID]"
+                      dataType="i4"
+                      name="ContactID" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[ManagerID]"
+                      dataType="i4"
+                      name="ManagerID" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[BirthDate]"
+                      dataType="dbDate"
+                      name="BirthDate" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[MaritalStatus]"
+                      dataType="wstr"
+                      length="1"
+                      name="MaritalStatus" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[Gender]"
+                      dataType="wstr"
+                      length="1"
+                      name="Gender" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[HireDate]"
+                      dataType="dbDate"
+                      name="HireDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga Tabla Premar 1999"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[Carga Tabla Premar 1999]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automáticamente en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrán NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrán sus valores predeterminados insertados en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rápida. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuándo se emiten confirmaciones durante la inserción de datos. El valor 0 especifica que se emitirá una confirmación al final de la inserción de datos. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Origen - Adventure Works2016]"
+                  connectionManagerRefId="Package.ConnectionManagers[Origen - Adventure Works2016]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Inputs[Entrada de destino de OLE DB].Columns[BirthDate]"
+                      cachedDataType="dbDate"
+                      cachedName="BirthDate"
+                      externalMetadataColumnId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[BirthDate]"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[BirthDate]" />
+                    <inputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Inputs[Entrada de destino de OLE DB].Columns[MaritalStatus]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="MaritalStatus"
+                      externalMetadataColumnId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[MaritalStatus]"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[MaritalStatus]" />
+                    <inputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Inputs[Entrada de destino de OLE DB].Columns[Gender]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="Gender"
+                      externalMetadataColumnId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[Gender]"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[Gender]" />
+                    <inputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Inputs[Entrada de destino de OLE DB].Columns[HireDate]"
+                      cachedDataType="dbDate"
+                      cachedName="HireDate"
+                      externalMetadataColumnId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[HireDate]"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[HireDate]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[EmployeeID]"
+                      dataType="i4"
+                      name="EmployeeID" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[ContactID]"
+                      dataType="i4"
+                      name="ContactID" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[ManagerID]"
+                      dataType="i4"
+                      name="ManagerID" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[BirthDate]"
+                      dataType="dbDate"
+                      name="BirthDate" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[MaritalStatus]"
+                      dataType="wstr"
+                      length="1"
+                      name="MaritalStatus" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[Gender]"
+                      dataType="wstr"
+                      length="1"
+                      name="Gender" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Inputs[Entrada de destino de OLE DB].ExternalColumns[HireDate]"
+                      dataType="dbDate"
+                      name="HireDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dividir Fecha Contrato del Empleado\División condicional"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="División condicional;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;0"
+              description="Enruta filas de datos a diferentes salidas según el contenido de los datos. Se usan condiciones (expresiones de SSIS) para especificar las filas que se van a enrutar. Por ejemplo, se usa para separar los registros que deben limpiarse de los registros listos para ser cargados o para enrutar solamente un subconjunto de registros."
+              name="División condicional"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Dividir Fecha Contrato del Empleado\División condicional.Inputs[Entrada de división condicional]"
+                  description="Entrada en la transformación División condicional"
+                  name="Entrada de división condicional">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\División condicional.Inputs[Entrada de división condicional].Columns[HireDate]"
+                      cachedDataType="dbDate"
+                      cachedName="HireDate"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[HireDate]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dividir Fecha Contrato del Empleado\División condicional.Outputs[Pre  Mar 1999]"
+                  description="Salida 1 de la transformación División condicional"
+                  errorOrTruncationOperation="Cálculo"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Pre  Mar 1999"
+                  synchronousInputId="Package\Dividir Fecha Contrato del Empleado\División condicional.Inputs[Entrada de división condicional]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Especifica la expresión. Esta versión de expresión usa identificadores de linaje en lugar de nombres de columna."
+                      name="Expression">#{Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[HireDate]} &lt; (DT_DBDATE)"1999-03-01"</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Especifica la versión descriptiva de la expresión. Esta versión de expresión usa nombres de columna."
+                      expressionType="Notify"
+                      name="FriendlyExpression">HireDate &lt; (DT_DBDATE)"1999-03-01"</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Especifica la posición de la condición en la lista de condiciones que evalúa la transformación. El orden de evaluación es del menor al mayor valor."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Dividir Fecha Contrato del Empleado\División condicional.Outputs[Post Mar 1999]"
+                  description="Salida 2 de la transformación División condicional"
+                  errorOrTruncationOperation="Cálculo"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Post Mar 1999"
+                  synchronousInputId="Package\Dividir Fecha Contrato del Empleado\División condicional.Inputs[Entrada de división condicional]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Especifica la expresión. Esta versión de expresión usa identificadores de linaje en lugar de nombres de columna."
+                      name="Expression">#{Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[HireDate]} &gt;= (DT_DBDATE)"1999-03-01"</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Especifica la versión descriptiva de la expresión. Esta versión de expresión usa nombres de columna."
+                      expressionType="Notify"
+                      name="FriendlyExpression">HireDate &gt;= (DT_DBDATE)"1999-03-01"</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Especifica la posición de la condición en la lista de condiciones que evalúa la transformación. El orden de evaluación es del menor al mayor valor."
+                      name="EvaluationOrder">1</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Dividir Fecha Contrato del Empleado\División condicional.Outputs[Salida predeterminada de división condicional]"
+                  description="Salida predeterminada de la transformación División condicional"
+                  exclusionGroup="1"
+                  name="Salida predeterminada de división condicional"
+                  synchronousInputId="Package\Dividir Fecha Contrato del Empleado\División condicional.Inputs[Entrada de división condicional]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Dividir Fecha Contrato del Empleado\División condicional.Outputs[Salida de error de división condicional]"
+                  description="Salida de error de la transformación División condicional"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de división condicional"
+                  synchronousInputId="Package\Dividir Fecha Contrato del Empleado\División condicional.Inputs[Entrada de división condicional]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\División condicional.Outputs[Salida de error de división condicional].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\División condicional.Outputs[Salida de error de división condicional].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\División condicional.Outputs[Salida de error de división condicional].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\División condicional.Outputs[Salida de error de división condicional].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Leer Empleado"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[HumanResources].[Employee]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parámetros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Origen - Adventure Works2016]"
+                  connectionManagerRefId="Package.ConnectionManagers[Origen - Adventure Works2016]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[BusinessEntityID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[BusinessEntityID]"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[BusinessEntityID]"
+                      name="BusinessEntityID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[JobTitle]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[JobTitle]"
+                      length="50"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[JobTitle]"
+                      name="JobTitle"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[BirthDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[BirthDate]"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[BirthDate]"
+                      name="BirthDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[MaritalStatus]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[MaritalStatus]"
+                      length="1"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[MaritalStatus]"
+                      name="MaritalStatus"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[Gender]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[Gender]"
+                      length="1"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[Gender]"
+                      name="Gender"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[HireDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[HireDate]"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].Columns[HireDate]"
+                      name="HireDate"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[BusinessEntityID]"
+                      dataType="i4"
+                      name="BusinessEntityID" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[NationalIDNumber]"
+                      dataType="wstr"
+                      length="15"
+                      name="NationalIDNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[LoginID]"
+                      dataType="wstr"
+                      length="256"
+                      name="LoginID" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[OrganizationNode]"
+                      dataType="bytes"
+                      length="892"
+                      name="OrganizationNode" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[OrganizationLevel]"
+                      dataType="i2"
+                      name="OrganizationLevel" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[JobTitle]"
+                      dataType="wstr"
+                      length="50"
+                      name="JobTitle" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[BirthDate]"
+                      dataType="dbDate"
+                      name="BirthDate" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[MaritalStatus]"
+                      dataType="wstr"
+                      length="1"
+                      name="MaritalStatus" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[Gender]"
+                      dataType="wstr"
+                      length="1"
+                      name="Gender" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[HireDate]"
+                      dataType="dbDate"
+                      name="HireDate" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[SalariedFlag]"
+                      dataType="bool"
+                      name="SalariedFlag" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[VacationHours]"
+                      dataType="i2"
+                      name="VacationHours" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[SickLeaveHours]"
+                      dataType="i2"
+                      name="SickLeaveHours" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[CurrentFlag]"
+                      dataType="bool"
+                      name="CurrentFlag" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[rowguid]"
+                      dataType="guid"
+                      name="rowguid" />
+                    <externalMetadataColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[ModifiedDate]"
+                      dataType="dbTimeStamp"
+                      name="ModifiedDate" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de error de origen de OLE DB].Columns[BusinessEntityID]"
+                      dataType="i4"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de error de origen de OLE DB].Columns[BusinessEntityID]"
+                      name="BusinessEntityID" />
+                    <outputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de error de origen de OLE DB].Columns[JobTitle]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de error de origen de OLE DB].Columns[JobTitle]"
+                      name="JobTitle" />
+                    <outputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de error de origen de OLE DB].Columns[BirthDate]"
+                      dataType="dbDate"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de error de origen de OLE DB].Columns[BirthDate]"
+                      name="BirthDate" />
+                    <outputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de error de origen de OLE DB].Columns[MaritalStatus]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de error de origen de OLE DB].Columns[MaritalStatus]"
+                      name="MaritalStatus" />
+                    <outputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de error de origen de OLE DB].Columns[Gender]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de error de origen de OLE DB].Columns[Gender]"
+                      name="Gender" />
+                    <outputColumn
+                      refId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de error de origen de OLE DB].Columns[HireDate]"
+                      dataType="dbDate"
+                      lineageId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de error de origen de OLE DB].Columns[HireDate]"
+                      name="HireDate" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Dividir Fecha Contrato del Empleado.Paths[Post Mar 1999]"
+              endId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999.Inputs[Entrada de destino de OLE DB]"
+              name="Post Mar 1999"
+              startId="Package\Dividir Fecha Contrato del Empleado\División condicional.Outputs[Post Mar 1999]" />
+            <path
+              refId="Package\Dividir Fecha Contrato del Empleado.Paths[Pre  Mar 1999]"
+              endId="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999.Inputs[Entrada de destino de OLE DB]"
+              name="Pre  Mar 1999"
+              startId="Package\Dividir Fecha Contrato del Empleado\División condicional.Outputs[Pre  Mar 1999]" />
+            <path
+              refId="Package\Dividir Fecha Contrato del Empleado.Paths[Salida de origen de OLE DB]"
+              endId="Package\Dividir Fecha Contrato del Empleado\División condicional.Inputs[Entrada de división condicional]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Dividir Fecha Contrato del Empleado\Leer Empleado.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="259,42"
+          Id="Package\Dividir Fecha Contrato del Empleado"
+          TopLeft="279.5,307.5" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Dividir Fecha Contrato del Empleado">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="154,42"
+          Id="Package\Dividir Fecha Contrato del Empleado\Leer Empleado"
+          TopLeft="225.5,261.5" />
+        <NodeLayout
+          Size="176,42"
+          Id="Package\Dividir Fecha Contrato del Empleado\División condicional"
+          TopLeft="231.5,362.5" />
+        <EdgeLayout
+          Id="Package\Dividir Fecha Contrato del Empleado.Paths[Salida de origen de OLE DB]"
+          TopLeft="302.5,303.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="17,59"
+              Start="0,0"
+              End="17,51.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.5"
+                    Point2="0,29.5"
+                    Point3="4,29.5" />
+                  <mssgle:LineSegment
+                    End="13,29.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="13,29.5"
+                    Point2="17,29.5"
+                    Point3="17,33.5" />
+                  <mssgle:LineSegment
+                    End="17,51.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="206,42"
+          Id="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999"
+          TopLeft="142.5,481.5" />
+        <EdgeLayout
+          Id="Package\Dividir Fecha Contrato del Empleado.Paths[Pre  Mar 1999]"
+          TopLeft="319.5,404.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-74,77"
+              Start="0,0"
+              End="-74,69.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,34.5"
+                    Point2="0,38.5"
+                    Point3="-4,38.5" />
+                  <mssgle:LineSegment
+                    End="-70,38.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-70,38.5"
+                    Point2="-74,38.5"
+                    Point3="-74,42.5" />
+                  <mssgle:LineSegment
+                    End="-74,69.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-68.5033203125,43.5,63.006640625,9.568359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="211,42"
+          Id="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999"
+          TopLeft="369.5,481.5" />
+        <EdgeLayout
+          Id="Package\Dividir Fecha Contrato del Empleado.Paths[Post Mar 1999]"
+          TopLeft="347.5,404.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="127.5,77"
+              Start="0,0"
+              End="127.5,69.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.2162162162162" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,27.2162162162162"
+                    Point2="0,31.2162162162162"
+                    Point3="4,31.2162162162162" />
+                  <mssgle:LineSegment
+                    End="123.5,31.2162162162162" />
+                  <mssgle:CubicBezierSegment
+                    Point1="123.5,31.2162162162162"
+                    Point2="127.5,31.2162162162162"
+                    Point3="127.5,35.2162162162162" />
+                  <mssgle:LineSegment
+                    End="127.5,69.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="31.6266796875,36.2162162162162,64.246640625,9.568359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dividir Fecha Contrato del Empleado\Leer Empleado">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dividir Fecha Contrato del Empleado\Carga Tabla Premar 1999">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dividir Fecha Contrato del Empleado\Carga Tabla PostMar 1999">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
